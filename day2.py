@@ -1,6 +1,8 @@
 
 from pathlib import Path
 
+#Parte 1 
+
 base = Path(__file__).resolve().parent
 lista = base / "input2.txt"
 
@@ -34,3 +36,97 @@ for instruccion in programa: #es decir, por cada letra en el programa
     posicion = destino
 
 print(distancia_total)
+
+
+#parte 2
+
+contador_r = 0
+contador_o = 0
+contador_y= 0
+contador_g = 0
+contador_b = 0
+contador_v = 0
+
+
+
+with open (lista, "r", encoding="utf-8") as f:
+
+    elementos = f.read()
+    elementos_list = []
+    for elemento in elementos:
+        elementos_list.append(elemento)
+
+    elementos_reordenados = []
+
+    for item in elementos_list:
+        if item == "r":
+            elementos_reordenados.append(item)
+
+    for item in elementos_list:
+            if item == "v":
+                elementos_reordenados.append(item)
+
+    for item in elementos_list:
+            if item == "b":
+                elementos_reordenados.append(item)
+
+    for item in elementos_list:
+            if item == "g":
+                elementos_reordenados.append(item)
+
+    for item in elementos_list:
+            if item == "y":
+                elementos_reordenados.append(item)
+
+    for item in elementos_list:
+            if item == "o":
+                elementos_reordenados.append(item)
+
+
+
+
+
+
+
+
+
+print(elementos_reordenados)
+
+contador_distancia = 0
+
+for item in elementos_reordenados:
+
+     if item == "r":
+          contador_distancia += 6
+
+
+
+for item in elementos_reordenados:
+
+     if item == "v":
+          contador_distancia += 6
+
+for item in elementos_reordenados:
+
+     if item == "b":
+          contador_distancia += 6
+
+
+for item in elementos_reordenados:
+
+     if item == "g":
+          contador_distancia += 6
+
+
+for item in elementos_reordenados:
+
+     if item == "o":
+          contador_distancia += 6
+
+
+contador_distancia -=4
+        
+
+print(contador_distancia)
+
+        
